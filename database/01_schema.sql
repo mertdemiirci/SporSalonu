@@ -3,7 +3,74 @@
 -- Kural: bağlanılan tablo dosyada üstte olmalı.
 
 -- A BÖLÜMÜ (üyeler, dersler, ders rezervasyonları)
+CREATE TABLE uyelik_paketleri (
+    paket_id     INT AUTO_INCREMENT PRIMARY KEY,
+    paket_adi    VARCHAR(50)  NOT NULL UNIQUE,
+    sure_ay      TINYINT      NOT NULL DEFAULT 1,
+    aylik_ucret  DECIMAL(8,2) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE uyeler (
+    uye_id        INT AUTO_INCREMENT PRIMARY KEY,
+    ad            VARCHAR(50)  NOT NULL,
+    soyad         VARCHAR(50)  NOT NULL,
+    eposta        VARCHAR(100) NOT NULL UNIQUE,
+    telefon       VARCHAR(15)  NOT NULL UNIQUE,
+    dogum_tarihi  DATE         NULL,
+    cinsiyet      ENUM('K','E') NULL,
+    kayit_tarihi  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    durum         ENUM('aktif','pasif') NOT NULL DEFAULT 'aktif',
+    paket_id      INT          NULL,
+    CONSTRAINT fk_uye_paket FOREIGN KEY (paket_id)
+        REFERENCES uyelik_paketleri (paket_id)
+        ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE ders_turleri (
+    tur_id    INT AUTO_INCREMENT PRIMARY KEY,
+    tur_adi   VARCHAR(50)  NOT NULL UNIQUE,
+    seviye    ENUM('Başlangıç','Orta','İleri') NOT NULL DEFAULT 'Başlangıç',
+    aciklama  VARCHAR(255) NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE dersler (
+    ders_id      INT AUTO_INCREMENT PRIMARY KEY,
+    tur_id       INT         NOT NULL,
+    antrenor_id  INT         NULL,
+    salon        VARCHAR(30) NOT NULL,
+    baslangic    DATETIME    NOT NULL,
+    sure_dk      SMALLINT    NOT NULL DEFAULT 60,
+    kontenjan    SMALLINT    NOT NULL DEFAULT 10,
+    UNIQUE KEY uq_salon_saat (salon, baslangic),
+    CONSTRAINT fk_ders_tur FOREIGN KEY (tur_id)
+        REFERENCES ders_turleri (tur_id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE rezervasyonlar (
+    rezervasyon_id      INT AUTO_INCREMENT PRIMARY KEY,
+    uye_id              INT      NOT NULL,
+    ders_id             INT      NOT NULL,
+    rezervasyon_tarihi  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    katilim             ENUM('Bekliyor','Katıldı','Gelmedi') NOT NULL DEFAULT 'Bekliyor',
+    UNIQUE KEY uq_uye_ders (uye_id, ders_id),
+    CONSTRAINT fk_rez_uye FOREIGN KEY (uye_id)
+        REFERENCES uyeler (uye_id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT fk_rez_ders FOREIGN KEY (ders_id)
+        REFERENCES dersler (ders_id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE rezervasyon_arsiv (
+    arsiv_id            INT AUTO_INCREMENT PRIMARY KEY,
+    rezervasyon_id      INT          NOT NULL,
+    uye_id              INT          NOT NULL,
+    ders_id             INT          NOT NULL,
+    rezervasyon_tarihi  DATETIME     NOT NULL,
+    iptal_tarihi        DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    iptal_eden          VARCHAR(100) NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- B BÖLÜMÜ (antrenörler, programlar, ölçümler)
 
