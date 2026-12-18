@@ -3,6 +3,93 @@
 -- Kural: önce bağlanılan tabloya veri eklenir.
 
 -- A BÖLÜMÜ (üyeler, dersler, ders rezervasyonları)
+INSERT INTO uyelik_paketleri (paket_id, paket_adi, sure_ay, aylik_ucret) VALUES
+(1, 'Aylık Standart',     1, 1200.00),
+(2, '3 Aylık Standart',   3, 1050.00),
+(3, '6 Aylık Avantaj',    6,  950.00),
+(4, 'Yıllık Premium',    12,  850.00),
+(5, 'Öğrenci',            1,  750.00);
+
+INSERT INTO uyeler (uye_id, ad, soyad, eposta, telefon, dogum_tarihi, cinsiyet, kayit_tarihi, durum, paket_id) VALUES
+(1,  'Elif',    'Yılmaz',   'elif.yilmaz@gmail.com',     '05321234501', '1998-04-12', 'K', '2026-09-02 10:15:00', 'aktif', 2),
+(2,  'Mehmet',  'Kaya',     'mehmet.kaya@hotmail.com',   '05331234502', '1995-11-03', 'E', '2026-09-05 18:40:00', 'aktif', 4),
+(3,  'Zeynep',  'Demir',    'zeynepdemir@gmail.com',     '05441234503', '2001-02-27', 'K', '2026-09-10 09:05:00', 'aktif', 5),
+(4,  'Burak',   'Şahin',    'burak.sahin@outlook.com',   '05051234504', '1992-07-19', 'E', '2026-09-18 19:20:00', 'aktif', 1),
+(5,  'Ayşe',    'Çelik',    'ayse.celik@gmail.com',      '05361234505', '1989-12-08', 'K', '2026-10-01 08:30:00', 'aktif', 3),
+(6,  'Emre',    'Aydın',    'emre.aydin@yandex.com',     '05421234506', '2000-05-30', 'E', '2026-10-04 17:45:00', 'aktif', 5),
+(7,  'Selin',   'Öztürk',   'selin.ozturk@gmail.com',    '05301234507', '1997-09-14', 'K', '2026-10-12 12:10:00', 'aktif', 2),
+(8,  'Can',     'Arslan',   'can.arslan@hotmail.com',    '05551234508', '1994-01-22', 'E', '2026-10-20 20:00:00', 'aktif', 4),
+(9,  'Deniz',   'Koç',      'deniz.koc@gmail.com',       '05381234509', '1999-03-05', 'K', '2026-11-03 07:50:00', 'aktif', 1),
+(10, 'Kerem',   'Yıldız',   'kerem.yildiz@outlook.com',  '05461234510', '1996-08-17', 'E', '2026-11-15 18:25:00', 'aktif', NULL),
+(11, 'Ece',     'Kurt',     'ece.kurt@gmail.com',        '05061234511', '2002-10-09', 'K', '2026-12-01 11:00:00', 'aktif', 3),
+(12, 'Oğuz',    'Polat',    'oguz.polat@yandex.com',     '05341234512', '1990-06-25', 'E', '2026-06-10 16:35:00', 'pasif', 1);
+
+INSERT INTO ders_turleri (tur_id, tur_adi, seviye, aciklama) VALUES
+(1, 'Yoga',      'Başlangıç', 'Esneklik ve nefes çalışması'),
+(2, 'Pilates',   'Orta',      'Reformer aletiyle core güçlendirme'),
+(3, 'HIIT',      'İleri',     'Yüksek yoğunluklu interval antrenmanı'),
+(4, 'Spinning',  'Orta',      'Müzik eşliğinde kondisyon bisikleti'),
+(5, 'Zumba',     'Başlangıç', 'Dans tabanlı kardiyo'),
+(6, 'Kickboks',  'İleri',     'Kondisyon ve savunma teknikleri');
+
+INSERT INTO dersler (ders_id, tur_id, antrenor_id, salon, baslangic, sure_dk, kontenjan) VALUES
+(1,  1, NULL, 'Stüdyo 1',        '2027-01-04 08:00:00', 60,  8),
+(2,  2, NULL, 'Stüdyo 2',        '2027-01-04 10:00:00', 50,  5),
+(3,  3, NULL, 'Stüdyo 1',        '2027-01-04 18:00:00', 45, 12),
+(4,  4, NULL, 'Bisiklet Salonu', '2027-01-05 19:00:00', 45, 10),
+(5,  5, NULL, 'Stüdyo 1',        '2027-01-05 20:00:00', 60, 15),
+(6,  6, NULL, 'Dövüş Salonu',    '2027-01-06 19:00:00', 60,  6),
+(7,  1, NULL, 'Stüdyo 1',        '2027-01-07 08:00:00', 60,  8),
+(8,  2, NULL, 'Stüdyo 2',        '2027-01-07 11:00:00', 50,  4),
+(9,  3, NULL, 'Stüdyo 1',        '2027-01-08 18:00:00', 45, 12),
+(10, 4, NULL, 'Bisiklet Salonu', '2027-01-09 10:00:00', 45, 10),
+(11, 5, NULL, 'Stüdyo 1',        '2027-01-09 12:00:00', 60, 15),
+(12, 6, NULL, 'Dövüş Salonu',    '2027-01-10 17:00:00', 60,  6);
+
+INSERT INTO rezervasyonlar (rezervasyon_id, uye_id, ders_id, rezervasyon_tarihi) VALUES
+(1,  1, 2, '2026-12-10 09:12:00'),
+(2,  2, 2, '2026-12-10 09:40:00'),
+(3,  3, 2, '2026-12-10 13:05:00'),
+(4,  4, 2, '2026-12-11 08:22:00'),
+(5,  5, 2, '2026-12-11 21:47:00'),
+(6,  2, 8, '2026-12-12 10:00:00'),
+(7,  6, 8, '2026-12-12 10:31:00'),
+(8,  7, 8, '2026-12-12 17:18:00'),
+(9,  8, 8, '2026-12-13 19:02:00'),
+(10, 1, 1, '2026-12-09 20:15:00'),
+(11, 3, 1, '2026-12-10 07:55:00'),
+(12, 6, 1, '2026-12-11 12:40:00'),
+(13, 9, 1, '2026-12-14 08:10:00'),
+(14, 2,  3, '2026-12-09 18:30:00'),
+(15, 4,  3, '2026-12-10 19:45:00'),
+(16, 5,  3, '2026-12-11 07:20:00'),
+(17, 7,  3, '2026-12-12 22:05:00'),
+(18, 9,  3, '2026-12-13 09:35:00'),
+(19, 10, 3, '2026-12-15 18:50:00'),
+(20, 1,  4, '2026-12-12 14:00:00'),
+(21, 8,  4, '2026-12-13 16:25:00'),
+(22, 10, 4, '2026-12-15 19:10:00'),
+(23, 3, 5, '2026-12-11 15:30:00'),
+(24, 5, 5, '2026-12-12 08:45:00'),
+(25, 6, 5, '2026-12-13 20:20:00'),
+(26, 9, 5, '2026-12-16 10:05:00'),
+(27, 4, 6, '2026-12-14 21:00:00'),
+(28, 7, 6, '2026-12-15 11:15:00'),
+(29, 1, 7, '2026-12-15 08:05:00'),
+(30, 9, 7, '2026-12-16 07:40:00'),
+(31, 2,  9, '2026-12-14 17:55:00'),
+(32, 3,  9, '2026-12-15 13:25:00'),
+(33, 10, 9, '2026-12-16 18:35:00'),
+(34, 5, 11, '2026-12-16 09:50:00'),
+(35, 8, 11, '2026-12-16 20:30:00'),
+(36, 6,  12, '2026-12-16 12:00:00'),
+(37, 10, 12, '2026-12-17 08:15:00');
+
+INSERT INTO rezervasyon_arsiv (rezervasyon_id, uye_id, ders_id, rezervasyon_tarihi, iptal_tarihi, iptal_eden) VALUES
+(38, 11, 4, '2026-12-08 10:00:00', '2026-12-09 14:30:00', 'root@localhost'),
+(39, 12, 1, '2026-12-08 11:20:00', '2026-12-10 09:00:00', 'root@localhost'),
+(40, 6,  3, '2026-12-09 16:45:00', '2026-12-12 18:10:00', 'root@localhost');
+
 
 
 -- B BÖLÜMÜ (antrenörler, programlar, ölçümler)
@@ -36,3 +123,10 @@ INSERT INTO egzersiz (egzersiz_adi, kas_grubu, zorluk_seviyesi) VALUES
 ('Lunge',        'Bacak',   'Orta'),
 ('Şınav',        'Göğüs',   'Kolay'),
 ('Burpee',       'Kardiyo', 'Zor');
+
+UPDATE dersler SET antrenor_id = 8  WHERE ders_id IN (1, 7);
+UPDATE dersler SET antrenor_id = 4  WHERE ders_id IN (2, 8);
+UPDATE dersler SET antrenor_id = 3  WHERE ders_id = 3;
+UPDATE dersler SET antrenor_id = 5  WHERE ders_id IN (4, 10);
+UPDATE dersler SET antrenor_id = 11 WHERE ders_id IN (5, 11);
+UPDATE dersler SET antrenor_id = 6  WHERE ders_id IN (6, 12);
