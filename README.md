@@ -25,7 +25,7 @@ Bu veri tabanı bir spor salonunun üyelerini, üyelik paketlerini, grup dersler
 8. Tarayıcıda `http://localhost/spor/` adresini açın.
 
 ## ER Diyagramı
-![ER diyagramı](docs/er-diyagrami.png)
+
 
 ## Normalizasyon
 <!-- B -->
@@ -65,7 +65,6 @@ Bu veri tabanı bir spor salonunun üyelerini, üyelik paketlerini, grup dersler
 Arayüz için `spor_app` adında bir veri tabanı kullanıcısı oluşturuldu. Bu kullanıcıya yalnızca procedure çalıştırma (`EXECUTE`) ve view'ları okuma (`SELECT`) yetkisi verildi; `ALL PRIVILEGES` verilmedi. Arayüz sadece `CALL` ile procedure çağırdığı için bundan fazlasına gerek yoktur. Bu kullanıcı tablolara doğrudan `SELECT`, `INSERT`, `UPDATE`, `DELETE` gönderemez ve tablo silemez.
 
 ## Ekran Görüntüleri
-<img width="115" height="64" alt="image" src="https://github.com/user-attachments/assets/0d0bc0b2-eb69-4be8-abb1-5fc703f0d744" />
 
 
 ## Kullanılan Yapay Zekâ Araçları
