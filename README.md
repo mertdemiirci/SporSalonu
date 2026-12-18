@@ -5,7 +5,7 @@ MBP 203 Veri Tabanı dönem sonu projesi
 ## Ekip
 | Kişi | Ad Soyad | Numara | Konu |
 |---|---|---|---|
-| A | | | Üyeler, dersler, ders rezervasyonları |
+| A |Mert DEMİRCİ |20242425011 | Üyeler, dersler, ders rezervasyonları |
 | B | | | Antrenörler, programlar, ölçümler |
 
 ## Senaryo
