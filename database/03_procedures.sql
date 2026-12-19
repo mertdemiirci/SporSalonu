@@ -94,3 +94,34 @@ DELIMITER ;
 
 -- B BÖLÜMÜ (antrenörler, programlar, ölçümler)
 
+DELIMITER $$
+
+-- P1: antrenörleri programlarıyla listeler; programı olmayan antrenör de görünür (LEFT JOIN)
+CREATE PROCEDURE sp_antrenorleri_listele()
+BEGIN
+    SELECT a.antrenor_id,
+           CONCAT(a.ad, ' ', a.soyad) AS antrenor,
+           a.uzmanlik_alani,
+           a.aktif,
+           p.program_adi,
+           p.hedef
+    FROM antrenor a
+    LEFT JOIN program p ON p.antrenor_id = a.antrenor_id
+    ORDER BY a.ad, p.program_adi;
+END $$
+
+-- P2: iki ya da daha çok programı olan antrenörlerin raporu (COUNT, AVG, GROUP BY, HAVING)
+CREATE PROCEDURE sp_yogun_antrenor_raporu()
+BEGIN
+    SELECT a.antrenor_id,
+           CONCAT(a.ad, ' ', a.soyad) AS antrenor,
+           COUNT(p.program_id)        AS program_sayisi,
+           AVG(p.sure_hafta)          AS ortalama_sure_hafta
+    FROM antrenor a
+    INNER JOIN program p ON p.antrenor_id = a.antrenor_id
+    GROUP BY a.antrenor_id, a.ad, a.soyad
+    HAVING COUNT(p.program_id) >= 2
+    ORDER BY program_sayisi DESC, antrenor;
+END $$
+
+DELIMITER ;
