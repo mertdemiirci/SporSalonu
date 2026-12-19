@@ -145,3 +145,18 @@ INSERT INTO program (antrenor_id, program_adi, hedef, sure_hafta, seviye) VALUES
 (7,  'Bacak Güçlendirme',               'Kas Geliştirme',      8, 'Orta'),
 (8,  'Mobilite ve Esneklik',            'Esneklik ve Duruş',   4, 'Kolay'),
 (10, 'Rehabilitasyon Sonrası Güçlenme', 'Rehabilitasyon',      6, 'Kolay');
+
+INSERT INTO program_egzersiz (program_id, egzersiz_id, hafta_gunu, set_sayisi, tekrar_sayisi) VALUES
+(1, 13, 'Pazartesi', 3, 10), (1, 3,  'Pazartesi', 3, 12), (1, 6,  'Çarşamba',  3, 12), (1, 12, 'Cuma',      3, 10),
+(2, 1,  'Pazartesi', 4, 8),  (2, 5,  'Pazartesi', 3, 10), (2, 7,  'Perşembe',  3, 12), (2, 6,  'Perşembe',  3, 12),
+(3, 4,  'Salı',      5, 5),  (3, 2,  'Salı',      4, 6),  (3, 1,  'Cuma',      5, 5),
+(4, 14, 'Pazartesi', 4, 12), (4, 12, 'Salı',      3, 15), (4, 3,  'Perşembe',  3, 15), (4, 13, 'Cuma',      3, 12),
+(5, 3,  'Salı',      3, 12), (5, 13, 'Perşembe',  3, 8),  (5, 11, 'Cumartesi', 3, 12),
+(6, 3,  'Pazartesi', 5, 5),  (6, 1,  'Çarşamba',  5, 5),  (6, 4,  'Cuma',      5, 5),
+(7, 4,  'Pazartesi', 5, 3),  (7, 3,  'Salı',      5, 3),  (7, 1,  'Perşembe',  5, 3),  (7, 2,  'Cuma',      4, 6),
+(8, 9,  'Pazartesi', 3, 20), (8, 12, 'Çarşamba',  3, 12), (8, 13, 'Cuma',      3, 10),
+(9, 14, 'Pazartesi', 4, 10), (9, 12, 'Çarşamba',  3, 20), (9, 11, 'Cuma',      3, 15),
+(10, 3, 'Pazartesi', 4, 12), (10, 12,'Salı',      3, 12), (10, 14,'Perşembe',  3, 10), (10, 5, 'Cuma',      3, 12),
+(11, 3, 'Pazartesi', 4, 10), (11, 12,'Pazartesi', 3, 12), (11, 4, 'Perşembe',  4, 6),
+(12, 12,'Pazartesi', 2, 10), (12, 9, 'Çarşamba',  2, 15),
+(13, 13,'Salı',      2, 8),  (13, 11,'Perşembe',  2, 10), (13, 12,'Cumartesi', 2, 8);
