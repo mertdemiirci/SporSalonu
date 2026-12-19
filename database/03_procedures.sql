@@ -187,3 +187,55 @@ BEGIN
 END $$
 
 DELIMITER ;
+
+
+DELIMITER $$
+
+-- P6: programları antrenör adıyla listeler (arayüzde program seçimi için)
+CREATE PROCEDURE sp_programlari_listele()
+BEGIN
+    SELECT p.program_id,
+           p.program_adi,
+           p.hedef,
+           p.sure_hafta,
+           p.seviye,
+           CONCAT(a.ad, ' ', a.soyad) AS antrenor
+    FROM program p
+    INNER JOIN antrenor a ON a.antrenor_id = p.antrenor_id
+    ORDER BY p.program_adi;
+END $$
+
+-- P7: seçilen programın egzersizlerini gün gün listeler
+CREATE PROCEDURE sp_program_detay(IN p_program_id INT)
+BEGIN
+    SELECT pe.hafta_gunu,
+           e.egzersiz_adi,
+           e.kas_grubu,
+           pe.set_sayisi,
+           pe.tekrar_sayisi
+    FROM program_egzersiz pe
+    INNER JOIN egzersiz e ON e.egzersiz_id = pe.egzersiz_id
+    WHERE pe.program_id = p_program_id
+    ORDER BY FIELD(pe.hafta_gunu, 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'),
+             e.egzersiz_adi;
+END $$
+
+-- P8: aktif antrenörleri listeler (ölçüm formundaki seçim kutusu için)
+CREATE PROCEDURE sp_aktif_antrenorler()
+BEGIN
+    SELECT antrenor_id,
+           CONCAT(ad, ' ', soyad) AS antrenor
+    FROM antrenor
+    WHERE aktif = 1
+    ORDER BY ad;
+END $$
+
+-- P9: her üyenin son ölçümünü view'dan getirir (ölçüm sayfasında listelenir)
+CREATE PROCEDURE sp_son_olcumler_listele()
+BEGIN
+    SELECT uye, olcum_tarihi, kilo, boy_cm, vki, yag_orani, olcen_antrenor
+    FROM vw_son_olcumler
+    ORDER BY olcum_tarihi DESC, uye;
+END $$
+
+DELIMITER ;
