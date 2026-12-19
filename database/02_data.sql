@@ -130,3 +130,18 @@ UPDATE dersler SET antrenor_id = 3  WHERE ders_id = 3;
 UPDATE dersler SET antrenor_id = 5  WHERE ders_id IN (4, 10);
 UPDATE dersler SET antrenor_id = 11 WHERE ders_id IN (5, 11);
 UPDATE dersler SET antrenor_id = 6  WHERE ders_id IN (6, 12);
+
+INSERT INTO program (antrenor_id, program_adi, hedef, sure_hafta, seviye) VALUES
+(1,  'Kas Kazanımı Başlangıç',          'Kas Geliştirme',     12, 'Kolay'),
+(1,  'Üst Vücut Hipertrofi',            'Kas Geliştirme',      8, 'Orta'),
+(1,  'İleri Seviye Güç ve Kas',         'Kas Geliştirme',     10, 'Zor'),
+(2,  'Yağ Yakım 8 Hafta',               'Kilo Verme',          8, 'Orta'),
+(2,  'Başlangıç Kilo Verme',            'Kilo Verme',          6, 'Kolay'),
+(3,  'Güç Temelleri 5x5',               'Güç Artırma',        12, 'Orta'),
+(3,  'Powerlifting Hazırlık',           'Güç Artırma',        16, 'Zor'),
+(4,  'Core ve Duruş',                   'Esneklik ve Duruş',   6, 'Kolay'),
+(5,  'Kardiyo Dayanıklılık',            'Dayanıklılık',        8, 'Orta'),
+(6,  'Yaz Öncesi Form',                 'Kilo Verme',         10, 'Orta'),
+(7,  'Bacak Güçlendirme',               'Kas Geliştirme',      8, 'Orta'),
+(8,  'Mobilite ve Esneklik',            'Esneklik ve Duruş',   4, 'Kolay'),
+(10, 'Rehabilitasyon Sonrası Güçlenme', 'Rehabilitasyon',      6, 'Kolay');
