@@ -125,3 +125,65 @@ BEGIN
 END $$
 
 DELIMITER ;
+
+DELIMITER $$
+
+-- P3: antrenörü aktif (1) ya da pasif (0) yapar (UPDATE)
+CREATE PROCEDURE sp_antrenor_durum_guncelle(IN p_antrenor_id INT, IN p_aktif TINYINT)
+BEGIN
+    IF p_aktif NOT IN (0, 1) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Durum yalnızca 0 (pasif) ya da 1 (aktif) olabilir.';
+    END IF;
+
+    IF NOT EXISTS (SELECT 1 FROM antrenor WHERE antrenor_id = p_antrenor_id) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Antrenör bulunamadı.';
+    END IF;
+
+    UPDATE antrenor
+    SET aktif = p_aktif
+    WHERE antrenor_id = p_antrenor_id;
+END $$
+
+-- P4: programı siler (DELETE); egzersiz satırları CASCADE ile gider, üyeye atanmış program silinemez (RESTRICT)
+CREATE PROCEDURE sp_program_sil(IN p_program_id INT)
+BEGIN
+    DECLARE EXIT HANDLER FOR 1451
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Bu programa atanmış üyeler var, program silinemez.';
+
+    IF NOT EXISTS (SELECT 1 FROM program WHERE program_id = p_program_id) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Program bulunamadı.';
+    END IF;
+
+    DELETE FROM program
+    WHERE program_id = p_program_id;
+END $$
+
+-- P5: üyeye yeni ölçüm ekler (INSERT); arayüzdeki ölçüm formu bunu çağırır
+CREATE PROCEDURE sp_olcum_ekle(
+    IN p_uye_id       INT,
+    IN p_antrenor_id  INT,
+    IN p_olcum_tarihi DATE,
+    IN p_kilo         DECIMAL(5,2),
+    IN p_boy_cm       DECIMAL(5,1),
+    IN p_yag_orani    DECIMAL(4,1),
+    IN p_bel_cevresi  DECIMAL(5,1)
+)
+BEGIN
+    DECLARE EXIT HANDLER FOR 1452
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Üye ya da antrenör bulunamadı.';
+
+    IF p_kilo <= 0 OR p_boy_cm <= 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Kilo ve boy sıfırdan büyük olmalı.';
+    END IF;
+
+    INSERT INTO olcum (uye_id, antrenor_id, olcum_tarihi, kilo, boy_cm, yag_orani, bel_cevresi)
+    VALUES (p_uye_id, p_antrenor_id, p_olcum_tarihi, p_kilo, p_boy_cm, p_yag_orani, p_bel_cevresi);
+END $$
+
+DELIMITER ;
