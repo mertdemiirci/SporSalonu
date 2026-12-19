@@ -158,3 +158,13 @@ CREATE TABLE uye_program (
         REFERENCES program (program_id)
         ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Antrenör log: antrenörün aktif/pasif durumu değiştiğinde eski ve yeni değeri saklar.
+CREATE TABLE antrenor_log (
+    log_id         INT AUTO_INCREMENT PRIMARY KEY,
+    antrenor_id    INT          NOT NULL,
+    eski_aktif     TINYINT(1)   NOT NULL,
+    yeni_aktif     TINYINT(1)   NOT NULL,
+    degisim_zamani DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    yapan          VARCHAR(100) NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
