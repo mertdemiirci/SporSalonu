@@ -124,3 +124,37 @@ CREATE TABLE program_egzersiz (
         REFERENCES egzersiz (egzersiz_id)
         ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Ölçümler: üyelerin tarihli vücut ölçüleri; antrenör ayrılırsa kayıt kalır, antrenör boşalır.
+CREATE TABLE olcum (
+    olcum_id     INT AUTO_INCREMENT PRIMARY KEY,
+    uye_id       INT          NOT NULL,
+    antrenor_id  INT          NULL,
+    olcum_tarihi DATE         NOT NULL,
+    kilo         DECIMAL(5,2) NOT NULL,
+    boy_cm       DECIMAL(5,1) NOT NULL,
+    yag_orani    DECIMAL(4,1) NULL,
+    bel_cevresi  DECIMAL(5,1) NULL,
+    CONSTRAINT fk_olcum_uye FOREIGN KEY (uye_id)
+        REFERENCES uyeler (uye_id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT fk_olcum_antrenor FOREIGN KEY (antrenor_id)
+        REFERENCES antrenor (antrenor_id)
+        ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Üye-program: hangi üye hangi programı ne zaman başlattı (üyeler ile program arasında M:N ara tablo).
+CREATE TABLE uye_program (
+    uye_id           INT  NOT NULL,
+    program_id       INT  NOT NULL,
+    baslangic_tarihi DATE NOT NULL,
+    bitis_tarihi     DATE NULL,
+    durum            ENUM('Devam','Tamamlandı','İptal') NOT NULL DEFAULT 'Devam',
+    PRIMARY KEY (uye_id, program_id, baslangic_tarihi),
+    CONSTRAINT fk_up_uye FOREIGN KEY (uye_id)
+        REFERENCES uyeler (uye_id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT fk_up_program FOREIGN KEY (program_id)
+        REFERENCES program (program_id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
