@@ -156,8 +156,48 @@ Arayüz PHP ile yazıldı; veri tabanına doğrudan SQL göndermez, yalnızca `C
 ### Rezervasyonlar ve iptal
 ![Rezervasyonlar](docs/ekran-goruntuleri/rezervasyonlar.png)
 
+### Antrenörler
+`sp_antrenorleri_listele`: programı olmayan antrenörler de görünür.
+
+![Antrenörler](docs/ekran-goruntuleri/antrenorler.png)
+
+### Programlar
+`sp_programlari_listele`:
+
+![Programlar](docs/ekran-goruntuleri/programlar.png)
+
+### Program detayı
+`sp_program_detay`:
+
+![Program detayı](docs/ekran-goruntuleri/program-detay.png)
+
+### Ölçüm formu
+`sp_aktif_antrenorler`, `sp_son_olcumler_listele`:
+
+![Ölçüm formu](docs/ekran-goruntuleri/olcum-formu.png)
+
+### Ölçüm ekleme
+`sp_olcum_ekle`:
+
+![Ölçüm kaydedildi](docs/ekran-goruntuleri/olcum-basarili.png)
+
+### Ölçüm hatası: gelecek tarih (trigger)
+`trg_olcum_once_ekle`:
+
+![Gelecek tarih hatası](docs/ekran-goruntuleri/olcum-hata-tarih.png)
+
+### Ölçüm hatası: geçersiz kilo (trigger)
+`trg_olcum_once_ekle`:
+
+![Geçersiz kilo hatası](docs/ekran-goruntuleri/olcum-hata-kilo.png)
+
+### Yoğun antrenör raporu
+`sp_yogun_antrenor_raporu` (COUNT, AVG, GROUP BY, HAVING):
+
+![Yoğun antrenör raporu](docs/ekran-goruntuleri/sp-yogun-antrenor.png)
+
 ## Kullanılan Yapay Zekâ Araçları
 | Araç | Ne için kullanıldı | Kullanan |
 |---|---|---|
 | Claude (Anthropic) | SQL dosyalarının taslaklarını hazırlarken yardım alındı, PHP arayüzünü oluşturmak ve README taslağının düzenini sağlamakiçin kullanıldı. Kodlar MAMP'te çalıştırılıp test edildi, çıkan hatalar düzeltildi.  | A |
-| Claude (Anthropic) | B bölümünün PHP arayüz sayfalarının (`antrenorler.php`, `programlar.php`, `olcum_ekle.php`, `b_ortak.php`, `b_stil.css`) kodları yazılırken yardım alındı. Sayfalar MAMP'te boş, hatalı ve doğru girdilerle denendi. | B |
+| Claude (Anthropic) | B bölümünün PHP arayüz sayfalarının (`antrenorler.php`, `programlar.php`, `olcum_ekle.php`, `b_ortak.php`) kodları yazılırken yardım alındı. Sayfalar MAMP'te boş, hatalı ve doğru girdilerle denendi. | B |
