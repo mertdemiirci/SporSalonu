@@ -124,6 +124,37 @@ Arayüz için `spor_app` adında bir veri tabanı kullanıcısı oluşturuldu. B
 
 ## Ekran Görüntüleri
 
+Arayüz PHP ile yazıldı; veri tabanına doğrudan SQL göndermez, yalnızca `CALL` ile stored procedure çağırır.
+
+| Ekran | Dosya | Kullandığı procedure |
+|---|---|---|
+| Ana sayfa | `index.php` | — |
+| Üyeler | `uyeler.php` | `sp_uyeleri_listele` |
+| Dersler | `dersler.php` | `sp_dersleri_listele` |
+| Rezervasyonlar | `rezervasyonlar.php` | `sp_rezervasyonlari_listele`, `sp_rezervasyon_iptal` |
+| Rezervasyon Yap | `rezervasyon_yap.php` | `sp_uyeleri_listele`, `sp_dersleri_listele`, `sp_rezervasyon_ekle` |
+| Yeni Üye | `yeni_uye.php` | `sp_paketleri_listele`, `sp_dersleri_listele`, `sp_uye_kaydet_ve_rezerve_et` |
+| Antrenörler | `antrenorler.php` | `sp_antrenorleri_listele` |
+| Programlar | `programlar.php` | `sp_programlari_listele`, `sp_program_detay` |
+| Ölçüm Ekle | `olcum_ekle.php` | `sp_uyeleri_listele`, `sp_aktif_antrenorler`, `sp_olcum_ekle`, `sp_son_olcumler_listele` |
+
+### Ana sayfa
+![Ana sayfa](docs/ekran-goruntuleri/ana-sayfa.png)
+
+### Üyeler
+![Üyeler](docs/ekran-goruntuleri/uyeler.png)
+
+### Dersler
+![Dersler](docs/ekran-goruntuleri/dersler.png)
+
+### Rezervasyon Yap
+![Rezervasyon yap](docs/ekran-goruntuleri/rezervasyon-yap.png)
+
+### Kontenjan dolu uyarısı (trigger)
+![Kontenjan dolu](docs/ekran-goruntuleri/kontenjan-dolu.png)
+
+### Rezervasyonlar ve iptal
+![Rezervasyonlar](docs/ekran-goruntuleri/rezervasyonlar.png)
 
 ## Kullanılan Yapay Zekâ Araçları
 | Araç | Ne için kullanıldı | Kullanan |
